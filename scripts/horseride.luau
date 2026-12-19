@@ -14,7 +14,7 @@
 -- Riding: WASD / left stick steer and walk (where the camera looks is forward); hold
 -- Shift / Cross (A) (the game's sprint) to gallop. User 2026-12-19: the stick alone made it
 -- run ("the horse just starts running, it should have a sprint button").
-local VERSION = "0.11.0"
+local VERSION = "1.0.0"
 
 local function log(m: string)
 	vise.log("horseride: " .. m)
