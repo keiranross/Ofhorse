@@ -15,6 +15,10 @@
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-2b3240?style=flat-square">
 </p>
 
+<p align="center">
+  <img src=".github/ofhorse-ride.gif" alt="Riding a horse down a Vice City street in GTA VI" width="100%">
+</p>
+
 ---
 
 GTA VI has horses. It has saddles. It has a whole state full of swamps,
