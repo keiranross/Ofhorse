@@ -14,7 +14,7 @@
 -- Riding: WASD / left stick steer and walk (where the camera looks is forward); hold
 -- Shift / Cross (A) (the game's sprint) to gallop. User 2026-12-19: the stick alone made it
 -- run ("the horse just starts running, it should have a sprint button").
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 
 local function log(m: string)
 	vise.log("horseride: " .. m)
@@ -682,10 +682,20 @@ local function find_tick()
 	end
 end
 
+-- In a vehicle, or getting into one: H, D-pad left and F are the car's there (headlights,
+-- radio, getting out). Calling or getting on then broke the controls (issue 2).
+local function in_vehicle(p: string): boolean
+	local ok, car = call("PED::GET_VEHICLE_PED_IS_USING", "h,b->h", p, false)
+	return ok and valid(car)
+end
+
 -- The F / Triangle press (enter) or the H / D-pad left press (call).
 local function action(p: string, kind: string)
 	if st.phase == "riding" then
 		get_off(p, "you got off")
+		return
+	end
+	if in_vehicle(p) then
 		return
 	end
 	if st.phase == "approach" or st.phase == "mounting" or st.phase == "dismounting" then
